@@ -1,0 +1,26 @@
+# Python / Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+
+# Raw & Local Datasets (reproducible via download/ingestion)
+data/raw/
+
+# MLflow & Local Artifacts
+mlruns/
+mlartifacts/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
