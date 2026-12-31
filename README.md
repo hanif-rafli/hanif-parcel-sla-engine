@@ -19,11 +19,11 @@ End-to-end PostgreSQL dimensional Data Warehouse, SQL OLAP analytical library, B
    ```powershell
    docker compose up -d
    ```
-4. Create a virtual environment and install dependencies:
+4. Create a virtual environment and install dependencies (include `eda` extra to regenerate the PDF report):
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
-   pip install -e ".[dev]"
+   pip install -e ".[dev,eda]"
    ```
 5. Run the Stage 1 pipeline (`raw_oltp` -> Taniar & Rahayu Ch. 20.1 audit -> `dq.quarantine` -> `clean_oltp`):
    ```powershell
@@ -32,7 +32,11 @@ End-to-end PostgreSQL dimensional Data Warehouse, SQL OLAP analytical library, B
    python -m parcel_sla.stage1_dq
    python -m parcel_sla.stage1_clean
    ```
-6. Run verification tests and linter (CI deterministic suite or full local dataset suite):
+6. Regenerate the Stage 1 Attribute-Level EDA PDF report ([docs/reports/stage1_attribute_eda.pdf](docs/reports/stage1_attribute_eda.pdf), grounded in Taniar & Rahayu §20.2.3–§20.2.5):
+   ```powershell
+   python -m parcel_sla.stage1_eda_report
+   ```
+7. Run verification tests and linter (CI deterministic suite or full local dataset suite):
    ```powershell
    pytest -v -m "not local_olist"   # Deterministic unit + isolated PostgreSQL pipeline & hygiene suite
    pytest -v                        # Full suite including 1.55M-row local Olist reconciliation
