@@ -18,6 +18,11 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.8.0",
 ]
+eda = [
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "matplotlib>=3.10.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

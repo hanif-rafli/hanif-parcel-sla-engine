@@ -19,6 +19,9 @@ data/raw/
 mlruns/
 mlartifacts/
 
+# Ephemeral HTML report previews (PDFs in docs/reports/ are tracked)
+docs/reports/*.html
+
 # OS / IDE
 .DS_Store
 Thumbs.db
